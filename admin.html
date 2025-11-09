@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio CMS - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h1>Portfolio CMS</h1>
+            <p class="subtitle">Content Management System</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <div id="loginError" class="error-message"></div>
+            <p class="default-credentials">
+                Default: username=<strong>admin</strong>, password=<strong>admin123</strong><br>
+                <small>Change password after first login!</small>
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Portfolio CMS</h2>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="hero">
+                    <span class="icon">🏠</span> Hero Section
+                </a>
+                <a href="#" class="nav-item" data-section="about">
+                    <span class="icon">👤</span> About
+                </a>
+                <a href="#" class="nav-item" data-section="skills">
+                    <span class="icon">💻</span> Skills
+                </a>
+                <a href="#" class="nav-item" data-section="projects">
+                    <span class="icon">📁</span> Projects
+                </a>
+                <a href="#" class="nav-item" data-section="contact">
+                    <span class="icon">📧</span> Contact Info
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <span class="icon">📬</span> Messages
+                    <span id="unreadCount" class="badge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section Editor -->
+            <section id="heroSection" class="content-section">
+                <h1>Hero Section</h1>
+                <form id="heroForm" class="cms-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="heroName" name="name" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Title/Profession</label>
+                            <input type="text" id="heroTitle" name="title" placeholder="Web Developer & Designer">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Subtitle</label>
+                        <input type="text" id="heroSubtitle" name="subtitle" placeholder="Creating amazing web experiences">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="heroDescription" name="description" rows="4" placeholder="I create beautiful and functional websites..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Image</label>
+                        <input type="file" id="heroImage" name="profileImage" accept="image/*">
+                        <small>Current image will be replaced if you upload a new one</small>
+                    </div>
+                    <div id="heroImagePreview" class="image-preview"></div>
+                    <button type="submit" class="btn btn-primary">Save Hero Section</button>
+                </form>
+            </section>
+
+            <!-- About Section Editor -->
+            <section id="aboutSection" class="content-section" style="display: none;">
+                <h1>About Section</h1>
+                <form id="aboutForm" class="cms-form">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="aboutTitle" name="title" placeholder="About Me">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="aboutDescription" name="description" rows="6" placeholder="I'm a passionate web developer..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Statistics</label>
+                        <div id="statsContainer">
+                            <!-- Stats will be added dynamically -->
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addStat()">+ Add Stat</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save About Section</button>
+                </form>
+            </section>
+
+            <!-- Skills Editor -->
+            <section id="skillsSection" class="content-section" style="display: none;">
+                <h1>Skills Management</h1>
+                <button class="btn btn-primary" onclick="showAddSkillModal()">+ Add New Skill</button>
+                <div id="skillsList" class="items-list">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Projects Editor -->
+            <section id="projectsSection" class="content-section" style="display: none;">
+                <h1>Projects Management</h1>
+                <button class="btn btn-primary" onclick="showAddProjectModal()">+ Add New Project</button>
+                <div id="projectsList" class="items-list">
+                    <!-- Projects will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Contact Info Editor -->
+            <section id="contactSection" class="content-section" style="display: none;">
+                <h1>Contact Information</h1>
+                <form id="contactForm" class="cms-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" id="contactPhone" name="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="contactLocation" name="location" placeholder="Your City, Country">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>LinkedIn URL</label>
+                            <input type="url" id="contactLinkedIn" name="linkedin_url" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label>GitHub URL</label>
+                            <input type="url" id="contactGitHub" name="github_url" placeholder="https://github.com/yourusername">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Twitter URL</label>
+                            <input type="url" id="contactTwitter" name="twitter_url" placeholder="https://twitter.com/yourusername">
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="text" id="contactWhatsApp" name="whatsapp_number" placeholder="923001234567">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Contact Info</button>
+                </form>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messagesSection" class="content-section" style="display: none;">
+                <h1>Contact Form Messages</h1>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="unread">Unread</button>
+                    <button class="filter-btn" data-filter="read">Read</button>
+                </div>
+                <div id="messagesList" class="messages-list">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section" style="display: none;">
+                <h1>Settings</h1>
+                <form id="settingsForm" class="cms-form">
+                    <h2>Change Password</h2>
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Skill Modal -->
+    <div id="skillModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('skillModal')">&times;</span>
+            <h2 id="skillModalTitle">Add Skill</h2>
+            <form id="skillModalForm">
+                <input type="hidden" id="skillId">
+                <div class="form-group">
+                    <label>Skill Name</label>
+                    <input type="text" id="skillName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="skillDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Icon (Emoji)</label>
+                        <input type="text" id="skillIcon" placeholder="💻">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="skillCategory" placeholder="Frontend">
+                    </div>
+                    <div class="form-group">
+                        <label>Order</label>
+                        <input type="number" id="skillOrder" value="0">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('skillModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('projectModal')">&times;</span>
+            <h2 id="projectModalTitle">Add Project</h2>
+            <form id="projectModalForm">
+                <input type="hidden" id="projectId">
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" id="projectTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Project Image</label>
+                    <input type="file" id="projectImage" accept="image/*">
+                    <div id="projectImagePreview" class="image-preview"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Project URL</label>
+                        <input type="url" id="projectUrl" placeholder="https://project.com">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <input type="url" id="projectGithub" placeholder="https://github.com/user/repo">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="projectTags" placeholder="React, Node.js, MongoDB">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Order</label>
+                        <input type="number" id="projectOrder" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="projectFeatured"> Featured Project
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('projectModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
